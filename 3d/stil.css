@@ -1,0 +1,161 @@
+/* Karanlık Hat 3D: sayfa düzeni. Koridorun kendisi sahne.js içinde çizilir. */
+:root {
+  --bg: #060504;
+  --ink: #f3ece4;
+  --sonuk: #bdb2a8;
+  --kirmizi: #e20f27;
+  --cizgi: rgba(243, 236, 228, .2);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 0; background: var(--bg); }
+body {
+  margin: 0;
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 Montserrat, Arial, sans-serif;
+  overflow-x: clip;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* 3D tuval ve üstündeki kararma */
+#sahne { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s; touch-action: pan-y; }
+.hazir #sahne { opacity: 1; }
+#perde {
+  position: fixed; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(3, 2, 2, .8) 100%);
+}
+
+/* Üst menü */
+header {
+  position: fixed; z-index: 5; inset: 0 0 auto; height: 68px;
+  display: flex; align-items: center; gap: 20px;
+  padding-inline: max(3vw, 16px);
+  background: linear-gradient(rgba(6, 5, 4, .92), rgba(6, 5, 4, .6) 65%, transparent);
+}
+.logo { font: 15px/1 Nosifer, serif; text-decoration: none; white-space: nowrap; }
+.logo b, h1 b { color: var(--kirmizi); font-weight: 400; }
+nav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+nav a, nav button {
+  min-height: 44px; padding: 0 11px; display: inline-flex; align-items: center; gap: 8px;
+  border: 0; background: none; color: var(--ink); font: 600 14px/1 Montserrat, Arial, sans-serif;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+nav a:hover, nav button:hover, nav a[aria-current] { color: #ff5a6b; }
+#menu-ac { display: none; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 20px; border: 1px solid var(--cizgi); border-radius: 4px;
+  background: rgba(6, 5, 4, .7); color: var(--ink);
+  font: 700 15px/1.1 Montserrat, Arial, sans-serif; text-decoration: none; cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.btn:hover { border-color: var(--ink); }
+.btn.kirmizi { background: #c40d21; border-color: #c40d21; color: #fff; }
+.btn.kirmizi:hover { background: var(--kirmizi); border-color: #ff8590; }
+header .btn { min-height: 44px; padding: 0 16px; font-size: 14px; }
+.dugmeler { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+main { overflow-x: clip; }
+/* Duraklar: aralarındaki boşluk koridorda yürüyüş mesafesidir */
+.durak {
+  min-height: 100vh; min-height: 100svh; margin-bottom: 80vh;
+  display: flex; align-items: center;
+  padding: 90px max(6vw, 20px) 60px; pointer-events: none; position: relative;
+}
+.durak:focus { outline: none; }
+.durak:last-child { margin-bottom: 0; }
+.durak.sag { justify-content: flex-end; }
+.durak > div { position: relative; isolation: isolate; width: min(470px, 100%); pointer-events: auto; }
+.durak > div::before {
+  content: ""; position: absolute; z-index: -1; inset: -90px -120px;
+  background: radial-gradient(closest-side, rgba(6, 5, 4, .88), rgba(6, 5, 4, .7) 55%, transparent);
+  pointer-events: none;
+}
+#giris > div { width: min(600px, 100%); container-type: inline-size; }
+h1 {
+  margin: 0; font: 400 clamp(1.9rem, 5vw, 5rem)/1.05 Nosifer, serif;
+  font-size: min(5.2rem, calc(100cqi / 7.05));
+  text-shadow: 0 0 40px rgba(226, 15, 39, .45);
+}
+h1 b { display: block; }
+.giris-yazi { font-size: 18px; max-width: 30em; margin: 20px 0 0; }
+#alay { margin: 18px 0 0; min-height: 3.2em; color: var(--sonuk); }
+#alay.laf { color: #ff7d8a; font-weight: 600; }
+#alay button { padding: 6px 0; min-height: 44px; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; cursor: pointer; }
+h2 { margin: 0 0 14px; font: 400 clamp(2.5rem, 5.4vw, 3.6rem)/1 Creepster, serif; letter-spacing: .02em; text-wrap: balance; }
+h3 { margin: 26px 0 8px; font: 400 clamp(2rem, 4vw, 2.7rem)/1.05 Creepster, serif; letter-spacing: .02em; }
+.durak > div > h3:first-child { margin-top: 0; }
+p { margin: 0 0 14px; }
+blockquote { margin: 0 0 14px; color: #ff7d8a; font-weight: 700; }
+.durak ul { margin: 0 0 20px; padding: 0; list-style: none; }
+.durak li { padding: 9px 0; border-bottom: 1px solid var(--cizgi); }
+.iletisim { margin-top: 24px !important; }
+.iletisim li { display: flex; gap: 12px; align-items: baseline; }
+.iletisim i { width: 18px; color: var(--kirmizi); text-align: center; }
+.iletisim a { padding-block: 4px; }
+#harita iframe { display: block; width: 100%; height: 220px; border: 0; filter: grayscale(1) invert(.9) contrast(.85); }
+footer { margin-top: 22px; color: var(--sonuk); font-size: 13px; }
+
+dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; margin: 22px 0; }
+dl div { display: flex; flex-direction: column-reverse; }
+dd { margin: 0; font: 400 4rem/1 Creepster, serif; }
+dt { color: var(--sonuk); }
+
+details { border-bottom: 1px solid var(--cizgi); }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 48px; font-weight: 700; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--kirmizi); font-size: 24px; line-height: 1; }
+details[open] summary::after { content: "–"; }
+
+.fotolar { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.fotolar button { flex: 0 0 82%; aspect-ratio: 4 / 3; padding: 0; border: 8px solid #2a1c12; background: #15100c; scroll-snap-align: center; cursor: zoom-in; overflow: hidden; }
+.fotolar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fotolar .yok { cursor: default; color: var(--sonuk); font: 14px/1.4 Montserrat, Arial, sans-serif; }
+
+dialog { max-width: min(480px, calc(100vw - 32px)); padding: 30px 28px; border: 1px solid var(--cizgi); border-radius: 4px; background: #0b0807; color: var(--ink); }
+dialog::backdrop { background: rgba(0, 0, 0, .84); }
+dialog h2 { margin-right: 40px; }
+#buyuk { max-width: calc(100vw - 32px); padding: 0; }
+#buyuk img { display: block; max-width: 100%; max-height: 84vh; }
+.kapat { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(6, 5, 4, .75); color: var(--ink); font-size: 18px; cursor: pointer; }
+
+#kose-telefon {
+  position: fixed; z-index: 4; right: 18px; bottom: 18px; min-height: 50px; padding: 0 20px;
+  display: flex; align-items: center; gap: 10px; border: 0; border-radius: 25px; background: #c40d21; color: #fff;
+  font: 700 15px/1 Montserrat, Arial, sans-serif; cursor: pointer;
+  visibility: hidden; opacity: 0; transition: opacity .3s, visibility .3s;
+}
+#kose-telefon.goster { visibility: visible; opacity: 1; }
+#fisilti {
+  position: fixed; z-index: 4; inset: auto 0 16vh; margin: 0; text-align: center; pointer-events: none;
+  font: 400 clamp(2.4rem, 8vw, 5rem)/1 Creepster, serif; color: var(--kirmizi); opacity: 0; transition: opacity .5s;
+}
+#fisilti.goster { opacity: 1; }
+.atla { position: fixed; z-index: 9; top: -80px; left: 12px; padding: 12px 16px; background: #fff; color: #000; }
+.atla:focus { top: 12px; }
+
+/* WebGL yoksa: düz sayfa */
+.duz .durak { margin-bottom: 0; }
+.duz body, .duz { background: linear-gradient(#0a0605, #1c0709 60%, #060504); }
+
+@media (max-width: 1080px) {
+  #menu-ac { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--ink); font-size: 20px; cursor: pointer; }
+  header .btn { margin-left: auto; }
+  nav { position: fixed; inset: 68px 0 auto; display: none; flex-direction: column; align-items: stretch; padding: 8px 16px 20px; background: rgba(6, 5, 4, .97); border-bottom: 1px solid var(--cizgi); }
+  nav.acik { display: flex; }
+  nav a, nav button { min-height: 50px; font-size: 17px; }
+}
+@media (max-width: 760px) {
+  header { gap: 10px; }
+  .logo { font-size: 12px; }
+  .durak { align-items: flex-end; padding: 44vh 20px 26px; padding-top: 44svh; }
+  .durak > div { width: 100%; }
+  .durak > div::before { inset: -110px -20px -90px; background: linear-gradient(transparent, rgba(6, 5, 4, .86) 130px, rgba(6, 5, 4, .9) calc(100% - 100px), transparent); }
+  .giris-yazi { font-size: 16px; margin-top: 14px; }
+  .dugmeler { margin-top: 18px; }
+  #giris .btn { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
