@@ -1,0 +1,27 @@
+/* Admin giriş sayfasının ortak renkleri ve temel stilleri (ana siteyle aynı palet) */
+:root {
+    --bg: #080507;
+    --panel: rgba(18, 11, 15, .92);
+    --line: rgba(255, 255, 255, .11);
+    --text: #f7f3f4;
+    --text-secondary: #ddd3d6;
+    --muted: #b9afb2;
+    --red: #e20f27;
+    --red-dark: #760918;
+    --red-glow: rgba(226, 15, 39, .35);
+    --error: #ff6b6b;
+    --transition: all .2s ease;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(120, 10, 26, .3), transparent 45%),
+        var(--bg);
+}

@@ -13,7 +13,8 @@
   <meta charset="UTF-8">
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nosifer&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Montserrat:wght@400;700;800;900&family=Nosifer&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
 <link rel="icon" type="image/png" sizes="32x32" href="https://i.ibb.co/wZxsWpsS/favicon-32x32.png">
 <link rel="shortcut icon" href="https://i.ibb.co/wZxsWpsS/favicon-32x32.png">
@@ -30,7 +31,7 @@
   <meta property="og:title" content="Esenyurt Karanlık Hat Korku Evi">
   <meta property="og:description" content="Gerçeğin kabusa dönüştüğü yer. Rezervasyon için tıklayın.">
   <meta property="og:image" content="https://r.resimlink.com/ljtEp3FX.png">
-  <meta property="og:url" content="https://www.xn--karanlkhatkorkuevi-j0c.com">
+  <meta property="og:url" content="https://erayrn1.github.io/karanl-k-hat-korku-evi/">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Esenyurt Karanlık Hat Korku Evi">
@@ -42,7 +43,7 @@
     "@context": "https://schema.org",
     "@type": "EntertainmentBusiness",
     "name": "Esenyurt Karanlık Hat Korku Evi",
-    "url": "https://www.xn--karanlkhatkorkuevi-j0c.com",
+    "url": "https://erayrn1.github.io/karanl-k-hat-korku-evi/",
     "logo": "https://r.resimlink.com/ljtEp3FX.png",
     "telephone": "+90 533 484 2521",
     "address": {
@@ -459,16 +460,18 @@
         url("https://i.ibb.co/Pvv0cGMQ/Chat-GPT-mage-27-Tem-2026-06-37-04.png")
         center / cover no-repeat;
 }
-    }
 
     .hero-copy {
       max-width: 760px;
+      container-type: inline-size;
     }
 
     .hero-title {
       margin: 0;
       font-family: "Nosifer", cursive;
-            font-size: clamp(3.2rem, 9vw, 7rem);
+      font-size: clamp(1.9rem, 6vw, 5rem);
+      /* "KARANLIK" kutuya tam sığsın: Nosifer'de yaklaşık 6.9em + harf aralığı */
+      font-size: min(7rem, calc((100cqi - 24px) / 6.95));
       line-height: .86;
       letter-spacing: 3px;
       text-shadow: 0 0 34px rgba(226,15,39,.4);
