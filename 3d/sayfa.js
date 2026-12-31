@@ -17,7 +17,7 @@
   });
   $$('#fotolar img').forEach(img => {
     const b = img.closest('button');
-    const yok = () => { b.classList.add('yok'); b.textContent = 'Bu görsel yüklenemedi'; b.disabled = true; };
+    const yok = () => { b.classList.add('yok'); b.textContent = 'Bu fotoğraf yüklenemedi'; b.disabled = true; };
     if (img.complete && !img.naturalWidth) yok(); else img.addEventListener('error', yok);
     b.addEventListener('click', () => { const g = buyuk.querySelector('img'); g.src = img.src; g.alt = img.alt; buyuk.showModal(); });
   });
@@ -36,7 +36,7 @@
   const linkler = $$('#menu a');
   const izle = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    const id = e.target.id.startsWith('seviye') ? 'seviyeler' : e.target.id;
+    const id = e.target.id.startsWith('seviye') ? 'seviyeler' : e.target.id === 'zalhar' ? 'hikaye' : e.target.id;
     linkler.forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   }), { rootMargin: '-45% 0px -45%' });
   $$('.durak').forEach(d => izle.observe(d));

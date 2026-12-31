@@ -7,6 +7,9 @@ const suzgec = (tip, f, q = 1) => { const s = ctx.createBiquadFilter(); s.type =
 function kur() {
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
   ctx = new AC(); ana = ctx.createGain(); ana.gain.value = 0; ana.connect(ctx.destination);
+  // Taş tünelin yankısı: sesler evin içindeymiş gibi duyulur
+  const ir = ctx.createBuffer(2, ctx.sampleRate * 2.6, ctx.sampleRate); for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3.4); }
+  const yanki = ctx.createConvolver(), yg = ctx.createGain(), ys = suzgec('lowpass', 2600); yanki.buffer = ir; yg.gain.value = .5; ana.connect(yanki); yanki.connect(ys); ys.connect(yg); yg.connect(ctx.destination);
   // Evin uğultusu
   const ug = ctx.createGain(); ug.gain.value = .16; const alcak = suzgec('lowpass', 170); alcak.connect(ug); ug.connect(ana);
   for (const f of [41, 43.4, 61.7]) { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.connect(alcak); o.start(); }
@@ -23,6 +26,9 @@ export function sesAyarla(d) {
 document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : acik && ctx.resume(); });
 
 export const ses = {
+  vur(n = 3) { if (!acik) return; const t = ctx.currentTime; for (let i = 0; i < n; i++) { const a = t + i * .34, o = ctx.createOscillator(), v = gurultu(.2), s = suzgec('lowpass', 210); o.frequency.setValueAtTime(96, a); o.frequency.exponentialRampToValueAtTime(38, a + .22); o.connect(zarf(.95, .004, .32, ana, a)); o.start(a); o.stop(a + .4); v.connect(s); s.connect(zarf(.8, .003, .13, ana, a)); v.start(a); } },
+  zincir() { if (!acik) return; const t = ctx.currentTime; for (let i = 0; i < 26; i++) { const a = t + Math.pow(i / 26, .7) * 1.1 + Math.random() * .03; for (const f of [1900, 3170, 4680]) { const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = f * (.8 + Math.random() * .4); o.connect(zarf(.028 * (1 - i / 34), .001, .05 + Math.random() * .06, ana, a)); o.start(a); o.stop(a + .14); } } },
+  kalp() { if (!acik) return; const t = ctx.currentTime; for (const k of [0, .24]) { const o = ctx.createOscillator(); o.frequency.setValueAtTime(62, t + k); o.frequency.exponentialRampToValueAtTime(36, t + k + .16); o.connect(zarf(k ? .3 : .45, .012, .2, ana, t + k)); o.start(t + k); o.stop(t + k + .3); } },
   zil() { if (!acik) return; const t = ctx.currentTime; for (let k = 0; k < 20; k++) for (const f of [1180, 1475, 2960]) { const o = ctx.createOscillator(); o.frequency.value = f; o.connect(zarf(f > 2000 ? .012 : .035, .003, .12, ana, t + k * .05)); o.start(t + k * .05); o.stop(t + k * .05 + .14); } },
   ahize() { if (!acik) return; const n = gurultu(.08), s = suzgec('bandpass', 1900, 2); n.connect(s); s.connect(zarf(.5, .003, .07)); n.start(); },
   adim(k) { if (!acik) return; const n = gurultu(.2), s = suzgec('lowpass', 150 + k * 60); n.connect(s); s.connect(zarf(.6, .008, .15)); n.start(); if (Math.random() < .22) this.gicirti(.05, .5); },

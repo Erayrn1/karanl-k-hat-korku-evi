@@ -1,0 +1,5 @@
+Yüzey dokuları (doku/) ve modeller (model/): Poly Haven, https://polyhaven.com, CC0 (telifsiz, ticari kullanım serbest)
+  rough_plaster_broken, weathered_brown_planks, rock_face_03, brown_mud_dry, medieval_wood, wood_table_worn, hessian_230
+  large_castle_door, wheelchair_01, wooden_lantern_01, painted_wooden_chair_01, round_wooden_table_01
+three.js, GLTFLoader, BufferGeometryUtils: MIT, three-LICENSE.txt
+foto/: işletmenin gönderdiği görseller
