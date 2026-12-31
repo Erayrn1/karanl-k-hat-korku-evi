@@ -17,7 +17,7 @@
   });
   $$('#fotolar img').forEach(img => {
     const b = img.closest('button');
-    const yok = () => { b.classList.add('yok'); b.textContent = 'Bu fotoğraf yüklenemedi'; b.disabled = true; };
+    const yok = () => { b.classList.add('yok'); b.textContent = 'Bu görsel yüklenemedi'; b.disabled = true; };
     if (img.complete && !img.naturalWidth) yok(); else img.addEventListener('error', yok);
     b.addEventListener('click', () => { const g = buyuk.querySelector('img'); g.src = img.src; g.alt = img.alt; buyuk.showModal(); });
   });

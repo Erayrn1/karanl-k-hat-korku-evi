@@ -238,12 +238,16 @@ function baslat() {
   }
 
   /* ---------- Albüm duvarı ---------- */
-  const resimYukle = new THREE.TextureLoader();
-  [[0, 1.72, .78, .58], [-.98, 1.86, .5, .66], [.98, 1.78, .52, .66], [-1.02, 1.2, .46, .34], [1.0, 1.18, .5, .36]].forEach(([x, y, w, h], i) => {
-    const ic = std({ color: '#1a1410', roughness: .35 });
-    const c = cerceve(w, h, ic, i % 2 ? M.ahsap : M.yaldiz, .055); c.position.set(-EN + .005, y, -37.3 - x); c.rotation.set(0, PI / 2, (r() - .5) * .1, 'YXZ'); sahne.add(c);
-    // Fotoğraflar sitenin kendi klasöründeyse (3d/album-1.jpg ...) çerçevelere de asılır
-    const yol = window.ALBUM?.[i]; if (yol) resimYukle.load(yol, t => { t.colorSpace = THREE.SRGBColorSpace; const o = t.image.width / t.image.height, k = w / h; o > k ? (t.repeat.x = k / o, t.offset.x = (1 - k / o) / 2) : (t.repeat.y = o / k, t.offset.y = (1 - o / k) / 2); ic.map = t; ic.color.set('#ffffff'); ic.needsUpdate = true; });
+  const resimYukle = new THREE.TextureLoader(), afisler = [...document.querySelectorAll('#fotolar img')].map(i => i.src);
+  [[0, 1.66, .7, .95], [.93, 1.72, .54, .74], [-.9, 1.74, .52, .7], [1.72, 1.62, .5, .68], [-1.62, 1.6, .5, .68]].forEach(([x, y, w, h], i) => {
+    const ic = std({ color: '#1a1410', roughness: .38 });
+    const c = cerceve(w, h, ic, i % 2 ? M.ahsap : M.yaldiz, .05); c.position.set(-EN + .005, y, -37.3 - x); c.rotation.set(0, PI / 2, (r() - .5) * .09, 'YXZ'); sahne.add(c);
+    if (afisler[i]) resimYukle.load(afisler[i], t => {
+      t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const o = t.image.width / t.image.height, k = w / h; // çerçeveye kırparak sığdır
+      o > k ? (t.repeat.x = k / o, t.offset.x = (1 - k / o) / 2) : (t.repeat.y = o / k, t.offset.y = (1 - o / k) / 2);
+      // Afişler koyu renkli; karanlıkta okunsun diye hafifçe kendinden aydınlık
+      ic.map = ic.emissiveMap = t; ic.color.set('#ffffff'); ic.emissive.set('#ffffff'); ic.emissiveIntensity = .55; ic.needsUpdate = true;
+    });
   });
 
   /* ---------- Hakkımızda: geri giden saat ---------- */
